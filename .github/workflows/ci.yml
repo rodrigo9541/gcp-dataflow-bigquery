@@ -1,0 +1,22 @@
+# rodrigo9541 · 2026-05-30
+# Diario de bordo: CI roda os transforms no DirectRunner (sem GCP, sem credencial).
+# Instalo so o beam core pra ficar rapido. Se a soma por pais quebrar, eu vejo aqui.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install apache-beam pytest ruff
+      - run: ruff check src tests
+      - run: PYTHONPATH=src pytest -q
