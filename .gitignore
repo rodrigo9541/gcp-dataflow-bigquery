@@ -1,0 +1,9 @@
+# rodrigo9541 · 2026-05-20
+# Diario de bordo: o basico. Fora com caches e credenciais (NUNCA commitar key.json!).
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.json.key
+key.json
