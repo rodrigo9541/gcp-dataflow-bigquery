@@ -1,0 +1,28 @@
+# rodrigo9541 · 2026-05-20
+# Diario de bordo: empacotamento. Em prod uso apache-beam[gcp] (com os IOs da
+# Google), mas pro teste basta o beam core + DirectRunner. CI fica leve assim.
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataflow-pipeline"
+version = "0.1.0"
+description = "Streaming Beam/Dataflow pipeline: Pub/Sub -> 1-min revenue -> BigQuery"
+requires-python = ">=3.10"
+dependencies = ["apache-beam[gcp]"]
+
+[project.optional-dependencies]
+dev = ["apache-beam", "pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
